@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { extendPattern, hitDot, isPattern, normalizePattern, VB, type DrawnPattern } from "@/lib/dots";
-import { keyColor, keyForPattern, KEYS, noteForDot } from "@/lib/scales";
+import { KEYS, RUN, keyForPattern, noteForDot } from "@/lib/scales";
 import { PatternGlyph } from "@/components/pattern-glyph";
+import { KeyCarousel } from "@/components/key-carousel";
 
 const FADE_MS = 6000;
 const FADE_REDUCED_MS = 400;
@@ -100,7 +101,6 @@ export function DotPocket() {
   const [active, setActive] = useState<number[]>([]);
   const [done, setDone] = useState(0);
   const [heldCount, setHeldCount] = useState(0);
-  const [heldKey, setHeldKey] = useState(0);
   const [finger, setFinger] = useState<{ x: number; y: number } | null>(null);
   const [flight, setFlight] = useState<Flight | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
@@ -213,6 +213,13 @@ export function DotPocket() {
     }, reduce ? FADE_REDUCED_MS : FADE_MS);
   }
 
+  const selectKey = useCallback((key: number) => {
+    const next = ((key % KEYS.length) + KEYS.length) % KEYS.length;
+    const within = doneRef.current % RUN;
+    doneRef.current = next * RUN + within;
+    setDone(doneRef.current);
+  }, []);
+
   function commit(dots: number[]) {
     const pad = padRef.current;
     if (!pad || dots.length === 0) return;
@@ -226,7 +233,6 @@ export function DotPocket() {
     doneRef.current += 1;
     setDone(doneRef.current);
     setHeldCount(dots.length);
-    setHeldKey(key);
     armFade();
     setPatterns((prev) => {
       const next = [...prev, pattern];
@@ -312,7 +318,7 @@ export function DotPocket() {
 
   const flying = flight?.phase === "go" && flight.to ? shiftOf(flight.from, flight.to) : null;
   const tally = active.length > 0 ? active.length : heldCount;
-  const ink = active.length > 0 ? keyForPattern(done) : heldKey;
+  const currentKey = keyForPattern(done);
 
   return (
     <main className="flex h-dvh w-full flex-col overflow-hidden bg-bg text-fg">
@@ -374,17 +380,13 @@ export function DotPocket() {
             ))
           )}
         </div>
-        <div className="flex min-h-0 flex-1 items-center justify-center">
-          {tally > 0 && (
-            <p
-              data-tally={tally}
-              className={`tally pointer-events-none${active.length === 0 ? " is-done" : ""}`}
-              style={{ color: keyColor(ink) }}
-              aria-live="polite"
-            >
-              {tally}
-            </p>
-          )}
+        <div className="flex min-h-0 flex-1 items-center justify-center px-2">
+          <KeyCarousel
+            selected={currentKey}
+            onSelect={selectKey}
+            tally={tally}
+            tallyFading={tally > 0 && active.length === 0}
+          />
         </div>
       </section>
 
