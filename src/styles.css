@@ -75,15 +75,82 @@
   touch-action: none;
 }
 
-.tally {
-  font-size: clamp(4.5rem, 16vh, 7.5rem);
+.key-carousel {
+  width: 100%;
+  max-width: 28rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* Snap is handled in JS so programmatic centering is not overridden. */
+  scroll-snap-type: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  container-type: inline-size;
+}
+
+.key-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.key-carousel-track {
+  display: flex;
+  align-items: center;
+  min-height: 5rem;
+  width: max-content;
+  /* Half the scroller minus half a slot, so first/last keys can snap to center. */
+  padding-inline: max(0px, calc(50cqi - 1.775rem));
+}
+
+.key-slot {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 3.55rem;
+  height: 3.55rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.key-swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9999px;
+  transition:
+    width 180ms ease,
+    height 180ms ease,
+    box-shadow 180ms ease;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #000 18%, transparent);
+}
+
+.key-slot.is-selected .key-swatch {
+  width: 3.55rem;
+  height: 3.55rem;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, #000 12%, transparent),
+    0 0 0 3px color-mix(in srgb, #f6f0e6 22%, transparent);
+}
+
+.key-swatch-tally {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.35rem, 4.8vh, 1.85rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  color: #14110e;
   opacity: 1;
+  pointer-events: none;
 }
 
-.tally.is-done {
+.key-swatch-tally.is-done {
   animation: tally-away 6s linear forwards;
 }
 
@@ -99,7 +166,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tally.is-done {
+  .key-swatch {
+    transition: none;
+  }
+  .key-swatch-tally.is-done {
     animation-duration: 0.4s;
   }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

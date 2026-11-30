@@ -33,7 +33,8 @@ export const KEYS = [
 ] as const;
 
 export const KEY_COUNT = KEYS.length;
-const RUN = 3;
+/** Finished patterns per key before the color/key advances. */
+export const RUN = 3;
 
 export function keyForPattern(completed: number): number {
   return Math.floor(Math.max(0, completed) / RUN) % KEY_COUNT;
