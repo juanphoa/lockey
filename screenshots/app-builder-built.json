@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Dot Pocket",
+      "hasCanvas": false,
+      "bodyTextLen": 71,
+      "bodyTextHash": "0f3198d239d3d5a903bd4a3829e0a049e47db35d6488e09ce5986bac47a6c4ad",
+      "bodyTextPrefix": "Dot Pocket Drag across the dots Let go, and the pattern floats u",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Dot Pocket",
+      "hasCanvas": false,
+      "bodyTextLen": 71,
+      "bodyTextHash": "0f3198d239d3d5a903bd4a3829e0a049e47db35d6488e09ce5986bac47a6c4ad",
+      "bodyTextPrefix": "Dot Pocket Drag across the dots Let go, and the pattern floats u",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

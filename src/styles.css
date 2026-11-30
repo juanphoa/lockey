@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #14110e;
+  --color-surface: #2c241c;
+  --color-fg: #f6f0e6;
+  --color-muted: #b3a494;
+  --color-ink: #ffb15a;
+  --color-dot: #d9cfc2;
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --color-key-0: #ee4fce;
+    --color-key-1: #e59ed7;
+    --color-key-2: #c99ee5;
+    --color-key-3: #ae4fee;
+    --color-key-4: #644fee;
+    --color-key-5: #a89ee5;
+    --color-key-6: #9ebbe5;
+    --color-key-7: #4f8eee;
+    --color-key-8: #4fd8ee;
+    --color-key-9: #9edce5;
+    --color-key-10: #9ee5c4;
+    --color-key-11: #4feea3;
+    --color-key-12: #4fee4f;
+    --color-key-13: #9ee59e;
+    --color-key-14: #c4e59e;
+    --color-key-15: #a3ee4f;
+    --color-key-16: #eede4f;
+    --color-key-17: #e5de9e;
+    --color-key-18: #e5bf9e;
+    --color-key-19: #ee994f;
+    --color-key-20: #ee5f4f;
+    --color-key-21: #e5a59e;
+    --color-key-22: #e59eb8;
+    --color-key-23: #ee4f89;
+  }
+  html {
+    height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--color-bg);
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.shelf {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-fg) 28%, transparent) transparent;
+}
+
+.stamp {
+  width: clamp(6.75rem, 22vh, 8.75rem);
+  height: clamp(6.75rem, 22vh, 8.75rem);
+}
+
+.pad {
+  width: min(100%, calc(50dvh - 3rem));
+  max-width: 28rem;
+  aspect-ratio: 1;
+  touch-action: none;
+}
+
+.tally {
+  font-size: clamp(4.5rem, 16vh, 7.5rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  opacity: 1;
+}
+
+.tally.is-done {
+  animation: tally-away 6s linear forwards;
+}
+
+@keyframes tally-away {
+  0%,
+  18% {
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tally.is-done {
+    animation-duration: 0.4s;
+  }
+}
